@@ -1,0 +1,274 @@
+Swich Case 
+Natália Barbosa da Silva
+
+exercicio 1:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Digite um número de 1 a 7: ");
+        int numero = scanner.nextInt();
+
+        switch (numero) {
+            case 1:
+                System.out.println("Domingo");
+                break;
+            case 2:
+                System.out.println("Segunda-feira");
+                break;
+            case 3:
+                System.out.println("Terça-feira");
+                break;
+            case 4:
+                System.out.println("Quarta-feira");
+                break;
+            case 5:
+                System.out.println("Quinta-feira");
+                break;
+            case 6:
+                System.out.println("Sexta-feira");
+                break;
+            case 7:
+                System.out.println("Sábado");
+                break;
+            default:
+                System.out.println("Número inválido! Digite um número de 1 a 7.");
+        }
+
+        scanner.close();
+    }
+}
+
+Exercicio 2:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Digite um número de 1 a 12: ");
+        int numero = scanner.nextInt();
+
+        switch (numero) {
+            case 1:
+                System.out.println("Janeiro");
+                break;
+            case 2:
+                System.out.println("Fevereiro");
+                break;
+            case 3:
+                System.out.println("Março");
+                break;
+            case 4:
+                System.out.println("Abril");
+                break;
+            case 5:
+                System.out.println("Maio");
+                break;
+            case 6:
+                System.out.println("Junho");
+                break;
+            case 7:
+                System.out.println("Julho");
+                break;
+            case 8:
+                System.out.println("Agosto");
+                break;
+            case 9:
+                System.out.println("Setembro");
+                break;
+            case 10:
+                System.out.println("Outubro");
+                break;
+            case 11:
+                System.out.println("Novembro");
+                break;
+            case 12:
+                System.out.println("Dezembro");
+                break;
+            default:
+                System.out.println("Número inválido! Digite um número entre 1 e 12.");
+        }
+
+        scanner.close();
+    }
+}
+
+Exercicio 3:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Digite o turno em que você estuda (M - Matutino, V - Vespertino, N - Noturno): ");
+        char turno = scanner.next().toUpperCase().charAt(0); 
+
+        switch (turno) {
+            case 'M':
+                System.out.println("Bom dia");
+                break;
+            case 'V':
+                System.out.println("Boa tarde");
+                break;
+            case 'N':
+                System.out.println("Boa noite");
+                break;
+            default:
+                System.out.println("Turno inválido! Digite M, V ou N.");
+        }
+
+        scanner.close();
+    }
+}
+
+Exercicio 4:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+     
+     
+        System.out.print("Digite o plano de trabalho (A, B ou C): ");
+        char plano = scanner.next().toUpperCase().charAt(0);
+     
+        System.out.print("Digite o salário atual: R$ ");
+        double salario = scanner.nextDouble();
+     
+        double novoSalario;
+     
+        switch (plano) {
+            case 'A':
+                novoSalario = salario * 1.10; 
+                break;
+            case 'B':
+                novoSalario = salario * 1.15; 
+                break;
+            case 'C':
+                novoSalario = salario * 1.20; 
+                break;
+            default:
+                System.out.println("Plano inválido! Digite A, B ou C.");
+                scanner.close();
+                return;
+        }
+
+        System.out.printf("Novo salário: R$ %.2f%n", novoSalario);
+
+        scanner.close();
+    }
+}
+
+Exercicio 5:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+     
+        
+        System.out.print("Digite o primeiro número: ");
+        double num1 = scanner.nextDouble();
+     
+        System.out.print("Digite o segundo número: ");
+        double num2 = scanner.nextDouble();
+      
+        System.out.print("Escolha a operação (M - Média, S - Diferença, P - Produto, D - Divisão): ");
+        char opcao = scanner.next().toUpperCase().charAt(0);
+     
+        double resultado;
+     
+        switch (opcao) {
+            case 'M':
+                resultado = (num1 + num2) / 2;
+                System.out.printf("Média: %.2f%n", resultado);
+                break;
+            case 'S':
+                resultado = Math.abs(num1 - num2);
+                System.out.printf("Diferença do maior pelo menor: %.2f%n", resultado);
+                break;
+            case 'P':
+                resultado = num1 * num2;
+                System.out.printf("Produto: %.2f%n", resultado);
+                break;
+            case 'D':
+                if (num2 != 0) {
+                    resultado = num1 / num2;
+                    System.out.printf("Divisão: %.2f%n", resultado);
+                } else {
+                    System.out.println("Erro: divisão por zero!");
+                }
+                break;
+            default:
+                System.out.println("Opção inválida! Use M, S, P ou D.");
+        }
+
+        scanner.close();
+    }
+}
+
+Exercicio 6:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+     
+        System.out.print("Digite o código do produto (1 a 6): ");
+        int codigo = scanner.nextInt();
+     
+        System.out.print("Digite a quantidade desejada: ");
+        int quantidade = scanner.nextInt();
+     
+        String nomeProduto;
+        double precoUnitario;
+        double total;
+     
+        switch (codigo) {
+            case 1:
+                nomeProduto = "Cachorro Quente";
+                precoUnitario = 1.20;
+                break;
+            case 2:
+                nomeProduto = "Bauru Simples";
+                precoUnitario = 1.30;
+                break;
+            case 3:
+                nomeProduto = "Bauru com Ovo";
+                precoUnitario = 1.50;
+                break;
+            case 4:
+                nomeProduto = "Hambúrguer";
+                precoUnitario = 1.20;
+                break;
+            case 5:
+                nomeProduto = "Cheeseburguer";
+                precoUnitario = 1.30;
+                break;
+            case 6:
+                nomeProduto = "Refrigerante";
+                precoUnitario = 1.00;
+                break;
+            default:
+                System.out.println("Código inválido!");
+                scanner.close();
+                return;
+        }
+     
+        total = precoUnitario * quantidade;
+     
+        System.out.println("Produto: " + nomeProduto);
+        System.out.printf("Valor a ser pago: R$ %.2f%n", total);
+     
+        scanner.close();
+    }
+}
