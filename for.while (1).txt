@@ -1,0 +1,546 @@
+Natália Barbosa 
+Exercicios- For|While
+
+While:
+
+Exercicio 1:
+
+public class Main {
+    public static void main(String[] args) {
+        int contador = 100;
+      
+        while (contador <= 200) {
+            System.out.println(contador);
+            contador++; 
+        }
+    }
+}
+
+Exercicio 2:
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner nath = new Scanner(System.in);
+      
+        int pares = 0;
+        int impares = 0;
+        int acumulador = 1;
+     
+        while (acumulador <= 10) {
+            System.out.print("Digite o " + acumulador + "º número: ");
+            int numero = nath.nextInt();
+          
+            if (numero % 2 == 0) {
+                pares++;
+            } else {
+                impares++;
+            }
+
+            acumulador++; 
+        }
+
+        System.out.println("\nO total de pares é: " + pares);
+        System.out.println("O total de ímpares é: " + impares);
+
+        nath.close();
+    }
+}
+
+Exercicio 3:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner nath = new Scanner(System.in);
+
+        System.out.print("Digite um número inteiro: ");
+        int limite = nath.nextInt();
+
+        int valor = 1; 
+
+        System.out.println("Sequência:");
+        while (valor <= limite) {
+            System.out.print(valor + " ");
+            valor *= 2; 
+        }
+
+        nath.close();
+    }
+}
+
+Exercicio 4:
+
+public class Main {
+    public static void main(String[] args) {
+        int numero = 10;
+
+        while (numero <= 20) {
+            double metade = numero / 2.0; 
+            System.out.println("A metade de " + numero + " é " + metade);
+            numero++;
+        }
+    }
+}
+
+Exercicio 5:
+
+public class Main {
+    public static void main(String[] args) {
+        int numero = 5;
+        int contador = 1;
+
+        System.out.println("Tabuada do " + numero + ":");
+
+        while (contador <= 10) {
+            int resultado = numero * contador;
+            System.out.println(numero + " x " + contador + " = " + resultado);
+            contador++;
+        }
+    }
+}
+
+Exercicio 6:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner nath = new Scanner(System.in);
+
+        int contador = 1;
+        int menor;
+
+        System.out.print("Digite o 1º número: ");
+        menor = nath.nextInt(); 
+      
+        while (contador < 10) {
+            System.out.print("Digite o " + (contador + 1) + "º número: ");
+            int numero = nath.nextInt();
+         
+            if (numero < menor) {
+             menor = numero; 
+            }
+          
+            contador++;
+        }
+      
+        System.out.println("\nO menor número digitado foi: " + menor);
+     
+        nath.close();
+    }
+}
+
+Exercicio 7:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner nath = new Scanner(System.in);
+
+        int contador = 1;
+        int saudaveis = 0;
+
+        while (contador <= 10) {
+            System.out.println("Pessoa " + contador);
+
+            System.out.print("Digite a altura (em metros): ");
+            double altura = nath.nextDouble();
+
+            System.out.print("Digite o peso (em kg): ");
+            double peso = nath.nextDouble();
+
+            double imc = peso / (altura * altura);
+
+            System.out.printf("IMC da pessoa %d: %.2f\n", contador, imc);
+
+            if (imc >= 18.5 && imc <= 24.9) {
+                saudaveis++;
+            }
+
+            contador++;
+            System.out.println("------------------------");
+        }
+
+        System.out.println("Quantidade de pessoas com IMC entre 18,5 e 24,9: " + saudaveis);
+
+       nath.close();
+    }
+}
+
+Exercicio 8:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner nath = new Scanner(System.in);
+
+        int totalAlunos = 5;
+
+        for (int i = 1; i <= totalAlunos; i++) {
+            double nota1, nota2;
+           
+            do {
+                System.out.print("Digite a 1ª nota do aluno " + i + " (0 a 10): ");
+                nota1 = nath.nextDouble();
+             
+                if (nota1 < 0 || nota1 > 10) {
+                    System.out.println("Nota inválida. Digite novamente.");
+                }
+            } while (nota1 < 0 || nota1 > 10);
+            
+            
+            do {
+                System.out.print("Digite a 2ª nota do aluno " + i + " (0 a 10): ");
+                nota2 = nath.nextDouble();
+             
+                if (nota2 < 0 || nota2 > 10) {
+                    System.out.println("Nota inválida. Digite novamente.");
+                }
+            } while (nota2 < 0 || nota2 > 10);
+           
+          
+            double media = (nota1 + nota2) / 2.0;
+            System.out.printf("Média do aluno %d: %.2f\n", i, media);
+            System.out.println("--------------------------------");
+        }
+
+        nath.close();
+    }
+}
+
+Exercicio 9:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner nath = new Scanner(System.in);
+        int codigo, quantidade;
+        double preco = 0, totalProduto, totalCompra = 0;
+        String continuar;
+
+        do {
+            System.out.println("\n----- CARDÁPIO -----");
+            System.out.println("100 - Cachorro Quente     - R$ 1.20");
+            System.out.println("101 - Bauru Simples       - R$ 1.30");
+            System.out.println("102 - Bauru com Ovo       - R$ 1.50");
+            System.out.println("103 - Hambúrguer          - R$ 1.20");
+            System.out.println("104 - Cheeseburguer       - R$ 1.30");
+            System.out.println("105 - Refrigerante        - R$ 1.00");
+
+            System.out.print("\nDigite o código do produto: ");
+            codigo = nath.nextInt();
+
+            System.out.print("Digite a quantidade: ");
+            quantidade = nath.nextInt();
+
+            switch (codigo) {
+                case 100:
+                    preco = 1.20;
+                    break;
+                case 101:
+                    preco = 1.30;
+                    break;
+                case 102:
+                    preco = 1.50;
+                    break;
+                case 103:
+                    preco = 1.20;
+                    break;
+                case 104:
+                    preco = 1.30;
+                    break;
+                case 105:
+                    preco = 1.00;
+                    break;
+                default:
+                    System.out.println("Código inválido!");
+                    preco = 0;
+                    quantidade = 0;
+            }
+          
+            totalProduto = preco * quantidade;
+            totalCompra += totalProduto;
+          
+            if (preco > 0) {
+                System.out.printf("Total deste produto: R$ %.2f\n", totalProduto);
+            }
+         
+            System.out.print("\nDeseja comprar mais algum produto? (s/n): ");
+            continuar = nath.next();
+
+        } while (continuar.equalsIgnoreCase("s"));
+
+        System.out.printf("\nTOTAL DA COMPRA: R$ %.2f\n", totalCompra);
+        nath.close();
+    }
+}
+
+For:
+
+Exercicio 1:
+
+public class Main {
+    public static void main(String[] args) {
+        
+        for (int i = 100; i >= 1; i--) {
+            System.out.print(i);
+            
+            if (i > 1) {
+                System.out.print(" ");
+                System.out.println();
+            }
+        }
+
+        System.out.println();
+    }
+}
+
+Exercicio 2:
+
+public class Main {
+    public static void main(String[] args) {
+
+        for (int i = 15; i <= 100; i++) {
+            int quadrado = i * i;
+            System.out.println("O quadrado de " + i + " é " + quadrado);
+        }
+    }
+}
+
+Exercicio 3: 
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner nath = new Scanner(System.in);
+     
+        System.out.print("Digite um número: ");
+        int numero = nath.nextInt();
+     
+        System.out.print("Sequência: ");
+        for (int i = 1; i <= numero; i++) {
+            System.out.print(i + " ");
+        }
+      
+        System.out.println(); 
+        nath.close();
+    }
+}
+
+Exercicio 4:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner nath= new Scanner(System.in);
+
+        int idade;
+        double altura;
+        double somaAlturas = 0;
+        int contadorMais50 = 0;
+
+        for (int i = 1; i <= 10; i++) {
+            System.out.println("Pessoa " + i + ":");
+            
+            System.out.print("Digite a idade: ");
+            idade = nath.nextInt();
+
+            System.out.print("Digite a altura (em metros): ");
+            altura = nath.nextDouble();
+
+            if (idade > 50) {
+                somaAlturas += altura;
+                contadorMais50++;
+            }
+
+            System.out.println(); 
+        }
+
+        if (contadorMais50 > 0) {
+            double mediaAltura = somaAlturas / contadorMais50;
+            System.out.printf("Média das alturas das pessoas com mais de 50 anos: %.2f metros\n", mediaAltura);
+        } else {
+            System.out.println("Nenhuma pessoa com mais de 50 anos foi registrada.");
+        }
+
+        nath.close();
+    }
+}
+
+Exercicio 5:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner nath = new Scanner(System.in);
+
+        double nota1, nota2, mediaAluno, somaMedias = 0;
+        int aprovados = 0, exames = 0, reprovados = 0;
+
+        for (int i = 1; i <= 6; i++) {
+            System.out.println("Aluno " + i + ":");
+
+            System.out.print("Digite a primeira nota: ");
+            nota1 = nath.nextDouble();
+
+            System.out.print("Digite a segunda nota: ");
+            nota2 = nath.nextDouble();
+
+            mediaAluno = (nota1 + nota2) / 2;
+            somaMedias += mediaAluno;
+
+            System.out.printf("Média do aluno %d: %.2f - ", i, mediaAluno);
+
+            if (mediaAluno <= 3) {
+                System.out.println("REPROVADO");
+                reprovados++;
+            } else if (mediaAluno < 7) {
+                System.out.println("EXAME");
+                exames++;
+            } else {
+                System.out.println("APROVADO");
+                aprovados++;
+            }
+
+            System.out.println(); 
+        }
+
+        double mediaClasse = somaMedias / 6;
+
+        System.out.println("===== RESULTADOS FINAIS =====");
+        System.out.println("Total de aprovados: " + aprovados);
+        System.out.println("Total de alunos em exame: " + exames);
+        System.out.println("Total de reprovados: " + reprovados);
+        System.out.printf("Média da classe: %.2f\n", mediaClasse);
+
+        nath.close();
+    }
+}
+
+Exercicio 6:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner nath = new Scanner(System.in);
+
+        int candidato1 = 0, candidato2 = 0, candidato3 = 0, candidato4 = 0;
+        int nulos = 0, brancos = 0;
+        int voto;
+        int totalVotos = 10;
+
+        for (int i = 1; i <= totalVotos; i++) {
+            System.out.print("Digite o voto do eleitor " + i + " (1-4: candidatos, 5: nulo, 6: branco): ");
+            voto = nath.nextInt();
+
+            switch (voto) {
+                case 1:
+                    candidato1++;
+                    break;
+                case 2:
+                    candidato2++;
+                    break;
+                case 3:
+                    candidato3++;
+                    break;
+                case 4:
+                    candidato4++;
+                    break;
+                case 5:
+                    nulos++;
+                    break;
+                case 6:
+                    brancos++;
+                    break;
+                default:
+                    System.out.println("Voto inválido! Não será contado.");
+                    i--; 
+                    break;
+            }
+        }
+        
+        double percentualNulos = (nulos * 100.0) / totalVotos;
+        double percentualBrancos = (brancos * 100.0) / totalVotos;
+     
+        System.out.println("\n===== RESULTADOS DA ELEIÇÃO =====");
+        System.out.println("Votos para o Candidato 1: " + candidato1);
+        System.out.println("Votos para o Candidato 2: " + candidato2);
+        System.out.println("Votos para o Candidato 3: " + candidato3);
+        System.out.println("Votos para o Candidato 4: " + candidato4);
+        System.out.println("Votos nulos: " + nulos);
+        System.out.println("Votos em branco: " + brancos);
+        System.out.printf("Percentual de votos nulos: %.2f%%\n", percentualNulos);
+        System.out.printf("Percentual de votos em branco: %.2f%%\n", percentualBrancos);
+     
+        nath.close();
+    }
+}
+
+Exercicio 7:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner nath = new Scanner(System.in);
+     
+        int idade;
+        double altura, peso;
+       
+        int maiores50 = 0;
+        double somaAlturas1020 = 0;
+        int contador1020 = 0;
+        int pesoInferior40 = 0;
+        int totalPessoas = 10;
+      
+        for (int i = 1; i <= totalPessoas; i++) {
+            System.out.println("Pessoa " + i + ":");
+         
+            System.out.print("Digite a idade: ");
+            idade = nath.nextInt();
+         
+            System.out.print("Digite a altura (em metros): ");
+            altura = nath.nextDouble();
+         
+            System.out.print("Digite o peso (em kg): ");
+            peso = nath.nextDouble();
+              
+           
+            if (idade > 50) {
+                maiores50++;
+            }
+         
+            if (idade >= 10 && idade <= 20) {
+                somaAlturas1020 += altura;
+                contador1020++;
+            }
+           
+            if (peso < 40) {
+                pesoInferior40++;
+            }
+         
+            System.out.println(); 
+        }
+        
+        double mediaAlturas = (contador1020 > 0) ? (somaAlturas1020 / contador1020) : 0;
+     
+        double porcentagemPesoMenor40 = (pesoInferior40 * 100.0) / totalPessoas;
+     
+        System.out.println("===== RESULTADOS =====");
+        System.out.println("a) Quantidade de pessoas com mais de 50 anos: " + maiores50);
+        System.out.printf("b) Média das alturas (10 a 20 anos): %.2f metros\n", mediaAlturas);
+        System.out.printf("c) Porcentagem de pessoas com peso < 40 kg: %.2f%%\n", porcentagemPesoMenor40);
+     
+        nath.close();
+    }
+}
+
